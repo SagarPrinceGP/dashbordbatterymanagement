@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Megamp Claims Intelligence & Monitoring</title>
+<meta name="claude:search" content="Dark enterprise analytics console for Megamp battery warranty claims with a sidebar, global search, date range, status filters, charts by month, city and model, a paginated claims table, CSV export and data-driven insights. Resembles a business intelligence platform.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#09111f;--side:#0d182b;--pan:#121f36;--pan2:#18294a;--ink:#e6edf7;--mute:#8da0bd;--line:#223455;--teal:#2dd4bf;--cyan:#22d3ee;--vio:#a78bfa;--rose:#fb7185;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root[data-theme="light"]{}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+.app{display:grid;grid-template-columns:220px 1fr;min-height:100vh}
+aside{background:var(--side);border-right:1px solid var(--line);padding:18px 12px;position:sticky;top:0;height:100vh}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;margin:0 6px 22px}
+.logo i{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--teal),var(--vio));display:grid;place-items:center;color:#06101e;font-style:normal}
+nav button{display:flex;gap:10px;width:100%;text-align:left;background:none;border:0;color:var(--mute);font:inherit;padding:9px 12px;border-radius:8px;cursor:pointer;transition:.15s}
+nav button:hover{background:var(--pan);color:var(--ink)}
+nav button.on{background:var(--pan2);color:var(--teal);box-shadow:inset 3px 0 var(--teal)}
+nav button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+main{min-width:0}
+.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 20px;border-bottom:1px solid var(--line);background:var(--side);position:sticky;top:0;z-index:5}
+.top h1{font-size:1rem;margin:0 auto 0 0;white-space:nowrap}
+input,select{font:inherit;background:var(--pan);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+input[type=search]{width:220px}
+.btn{font:inherit;background:var(--pan2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer;transition:.15s}
+.btn:hover{border-color:var(--teal);color:var(--teal)}
+.btn.pri{background:var(--teal);color:#06101e;border-color:var(--teal);font-weight:600}
+.btn.pri:hover{color:#06101e;filter:brightness(1.1)}
+.bell{position:relative}.bell b{position:absolute;top:-6px;right:-6px;background:var(--rose);color:#fff;border-radius:99px;font-size:.7rem;padding:0 6px}
+.dd{position:absolute;right:20px;top:54px;background:var(--pan2);border:1px solid var(--line);border-radius:10px;padding:10px 14px;width:280px;z-index:9;box-shadow:0 12px 30px #0008}
+.me{display:flex;align-items:center;gap:8px}.me i{width:30px;height:30px;border-radius:50%;background:var(--vio);color:#120a2a;display:grid;place-items:center;font-style:normal;font-weight:700}
+.content{padding:18px 20px 40px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;align-items:center}
+.chip{background:var(--pan);border:1px solid var(--line);color:var(--mute);border-radius:99px;padding:4px 14px;cursor:pointer;font:inherit}
+.chip.on{border-color:var(--c,var(--teal));color:var(--ink);background:var(--pan2)}
+.view{display:none;animation:in .25s}.view.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+.g{display:grid;gap:14px;margin-bottom:14px}
+.g.a{grid-template-columns:2fr 1fr}.g.b{grid-template-columns:1fr 1.6fr}.g.c{grid-template-columns:1fr 1fr}
+.p{background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0;transition:.2s}
+.p:hover{border-color:#34507f}
+h2{font-size:.95rem;margin:0 0 4px}.sm{color:var(--mute);font-size:.82rem;margin:0 0 12px}
+.hero{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center}
+.big{font-size:4.2rem;line-height:1;font-weight:700;background:linear-gradient(135deg,var(--teal),var(--vio));-webkit-background-clip:text;background-clip:text;color:transparent}
+.seg{display:flex;height:12px;border-radius:6px;overflow:hidden;margin:10px 0;background:var(--bg)}
+.seg i{display:block;transition:width .5s}
+.ms{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:4px 18px}
+.ms div{border-left:3px solid var(--c);padding-left:10px}.ms b{font-size:1.5rem;display:block;line-height:1.2}.ms span{color:var(--mute);font-size:.8rem}
+.rates{display:grid;gap:12px}.rate b{font-size:2rem}.rate .t{height:6px;background:var(--bg);border-radius:4px;overflow:hidden}.rate .t i{display:block;height:100%;transition:width .5s}
+.r{display:grid;grid-template-columns:105px 1fr 26px;gap:8px;align-items:center;margin:8px 0;font-size:.85rem}
+.tr{display:flex;height:16px;border-radius:5px;overflow:hidden;background:var(--bg)}.tr i{display:block;transition:width .5s;cursor:pointer}
+.lg{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:.82rem}.lg button{background:none;border:0;color:var(--ink);font:inherit;cursor:pointer;padding:0}
+.d{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;background:var(--c)}
+.dn{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:700px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--mute);font-weight:600;cursor:pointer;font-size:.8rem}tbody tr:hover{background:var(--pan2)}
+.pill{border:1px solid var(--c);color:var(--c);border-radius:99px;padding:1px 10px;font-size:.78rem}
+.pg{display:flex;gap:8px;align-items:center;justify-content:flex-end;margin-top:12px;color:var(--mute)}
+.na{border:1px dashed var(--line);border-radius:10px;padding:14px;color:var(--mute)}
+ul.i{margin:0;padding-left:18px}ul.i li{margin:6px 0}
+.tag{font-size:.75rem;color:var(--teal);margin-bottom:6px;display:block}
+@media(max-width:860px){.app{grid-template-columns:1fr}aside{position:static;height:auto;display:flex;overflow-x:auto;padding:8px;gap:4px;align-items:center}.logo{display:none}nav{display:flex}nav button{white-space:nowrap}.g.a,.g.b,.g.c,.hero{grid-template-columns:1fr}.top{position:static}input[type=search]{width:100%}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside><div class="logo"><i>⚡</i>Megamp</div>
+<nav id="nav"></nav></aside>
+<main>
+<div class="top">
+ <h1>Claims Intelligence &amp; Monitoring</h1>
+ <input type="search" id="q" placeholder="Search claim number or serial" aria-label="Global search">
+ <select id="pre" aria-label="Date range"><option value="">All time</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option><option value="c">Custom</option></select>
+ <input type="date" id="d1" aria-label="From date"><input type="date" id="d2" aria-label="To date">
+ <button class="btn bell" id="bell" aria-label="Notifications">🔔<b id="bn">0</b></button>
+ <div class="me"><i>S</i><span>Claims staff</span></div>
+</div>
+<div class="dd" id="dd" hidden></div>
+<div class="content">
+ <div class="chips" id="chips"></div>
+
+ <section class="view on" id="v0">
+  <div class="g a">
+   <div class="p"><h2>Executive overview</h2><p class="sm" id="scope"></p>
+    <div class="hero"><div><div class="big" id="tot">0</div><span class="sm">total warranty claims</span></div>
+     <div><div class="seg" id="seg"></div><div class="ms" id="ms"></div></div></div></div>
+   <div class="p rates" id="rates"></div>
+  </div>
+  <div class="g b">
+   <div class="p"><h2>Claim status analysis</h2><p class="sm">Select a status to filter everything.</p><div class="dn" id="dn"></div></div>
+   <div class="p"><h2>Claims over time</h2><p class="sm">Claims raised per month (by claim date).</p><div id="line"></div></div>
+  </div>
+  <div class="p"><h2>Business intelligence &amp; insights</h2><p class="sm">Calculated from the claims currently in view.</p>
+   <div class="g c" style="margin:0"><div><span class="tag">Findings &amp; trends</span><ul class="i" id="f1"></ul></div><div><span class="tag">Problem areas &amp; recommendations</span><ul class="i" id="f2"></ul></div></div></div>
+ </section>
+
+ <section class="view" id="v1">
+  <div class="g c">
+   <div class="p"><h2>Approval versus rejection, by month</h2><p class="sm">Decided claims only.</p><div id="ar"></div></div>
+   <div class="p"><h2>Claim distribution by battery model</h2><p class="sm">The only claim category in the brief is model.</p><div id="mod"></div></div>
+  </div>
+  <div class="p"><h2>Detailed claims</h2>
+   <div class="chips"><button class="btn" id="ex1">Export CSV (filtered)</button><span class="sm" style="margin:0" id="tc"></span></div>
+   <div class="tw"><table><thead><tr id="th"></tr></thead><tbody id="tb"></tbody></table></div>
+   <div class="na" id="emp" hidden>No claims match the current filters. Use Clear filters to start again.</div>
+   <div class="pg"><button class="btn" id="pv">Previous</button><span id="pi"></span><button class="btn" id="nx">Next</button></div></div>
+ </section>
+
+ <section class="view" id="v2">
+  <div class="g c">
+   <div class="p"><h2>Battery failure analysis</h2><div class="na">Failure categories, failure reasons and battery performance trends are not in the brief, so none are shown or estimated. The brief records only claim number, serial, model, city, date and status.</div></div>
+   <div class="p"><h2>Closest supported view: model against status</h2><p class="sm">Claim frequency comparison by battery model.</p><div id="mod2"></div></div>
+  </div>
+ </section>
+
+ <section class="view" id="v3">
+  <div class="g c">
+   <div class="p"><h2>Key operational indicators</h2><div class="ms" id="ops"></div></div>
+   <div class="p"><h2>Processing trends</h2><div class="na">Processing time needs the date each stage changed. The brief stores only the claim date, so none is shown. Open-claim age (days since claim date) is the nearest measure.</div></div>
+  </div>
+  <div class="g c">
+   <div class="p"><h2>Approval and rejection by model</h2><div id="pm"></div></div>
+   <div class="p"><h2>Open claims by age</h2><p class="sm">New and Inspection, oldest first.</p><div id="age"></div></div>
+  </div>
+ </section>
+
+ <section class="view" id="v4">
+  <div class="g c">
+   <div class="p"><h2>Claims by city</h2><p class="sm">Stacked by status.</p><div id="city"></div></div>
+   <div class="p"><h2>Decision pattern by city</h2><div id="city2"></div></div>
+  </div>
+ </section>
+
+ <section class="view" id="v5">
+  <div class="p"><h2>Reports</h2><p class="sm">Export the claims for use elsewhere.</p>
+   <div class="chips"><button class="btn pri" id="ex2">Export filtered claims (CSV)</button><button class="btn" id="ex3">Export all claims (CSV)</button></div>
+   <div class="tw"><table><thead><tr><th>Status</th><th>Claims in view</th><th>Share</th></tr></thead><tbody id="rep"></tbody></table></div></div>
+ </section>
+
+ <section class="view" id="v6">
+  <div class="p"><h2>Settings</h2>
+   <p>Rows per page <select id="ps"><option>5</option><option>10</option><option>15</option></select></p>
+   <p><button class="btn" id="rs">Reset sample data</button> <span class="sm">Restores the 15 sample claims and clears all filters.</span></p>
+   <p class="sm">All data is made-up sample data kept inside this page, as the brief specifies. Nothing is saved when the page closes.</p></div>
+ </section>
+</div></main></div>
+
+<script>
+const ST=["New","Inspection","Approved","Rejected"],COL={New:"#22d3ee",Inspection:"#a78bfa",Approved:"#2dd4bf",Rejected:"#fb7185"};
+const M=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const c=(n,s,m,ci,d,st)=>({claimNo:"WC-"+n,serial:s,model:m,city:ci,date:d,status:st});
+const A="MB-12V-100Ah",B="MB-12V-150Ah",C="MB-24V-200Ah";
+const seed=()=>[c(1001,"MB12-240518-0042",A,"Mysuru","2026-11-28","Inspection"),c(1002,"MB12-240611-0107",B,"Bengaluru","2026-12-02","New"),c(1003,"MB24-240302-0215",C,"Hubballi","2026-10-14","Approved"),c(1004,"MB12-240119-0388",A,"Mangaluru","2026-10-09","Rejected"),c(1005,"MB12-240704-0451",B,"Chennai","2026-12-05","New"),c(1006,"MB12-240528-0063",A,"Bengaluru","2026-11-19","Inspection"),c(1007,"MB24-240215-0127",C,"Mysuru","2026-09-22","Approved"),c(1008,"MB12-240330-0299",B,"Hyderabad","2026-09-30","Rejected"),c(1009,"MB12-240422-0174",A,"Bengaluru","2026-10-27","Approved"),c(1010,"MB24-240609-0082",C,"Hubballi","2026-11-11","Inspection"),c(1011,"MB12-240801-0510",B,"Mysuru","2026-12-07","New"),c(1012,"MB12-240110-0336",A,"Chennai","2026-08-18","Approved"),c(1013,"MB12-240516-0222",B,"Bengaluru","2026-11-03","Rejected"),c(1014,"MB24-240427-0149",C,"Mangaluru","2026-11-24","Inspection"),c(1015,"MB12-240312-0405",A,"Hyderabad","2026-11-15","Approved")];
+let all=seed(),f={q:"",st:"",d1:"",d2:""},sort={k:"date",d:-1},page=0,ps=5,V=[];
+const $=id=>document.getElementById(id);
+const pct=(a,b)=>b?Math.round(a/b*100):0;
+const fmt=d=>{const[y,m,x]=d.split("-");return x+" "+M[+m-1]+" "+y};
+const iso=d=>d.toISOString().slice(0,10);
+const days=d=>Math.floor((new Date()-new Date(d))/864e5);
+const cnt=(a,k)=>a.reduce((o,x)=>(o[x[k]]=(o[x[k]]||0)+1,o),{});
+const views=[["▦","Dashboard Overview"],["◔","Claims Analytics"],["⚠","Battery Failure Analysis"],["◎","Warranty Performance"],["⌖","Regional Analysis"],["⎘","Reports"],["⚙","Settings"]];
+$("nav").innerHTML=views.map((v,i)=>`<button data-i="${i}" class="${i?"":"on"}">${v[0]} ${v[1]}</button>`).join("");
+$("nav").onclick=e=>{const b=e.target.closest("button");if(!b)return;document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x===b));document.querySelectorAll(".view").forEach((s,i)=>s.classList.toggle("on",i==b.dataset.i))};
+function stacked(id,groups,keys,pick){ // groups: {label:[claims]}
+ const mx=Math.max(...Object.values(groups).map(g=>g.length),1);
+ $(id).innerHTML=Object.entries(groups).map(([k,g])=>`<div class="r"><span>${k}</span><div class="tr" style="width:${g.length/mx*100}%;min-width:4px">${keys.map(s=>{const n=g.filter(x=>x.status===s).length;return n?`<i title="${s}: ${n}" data-s="${s}" style="width:${n/g.length*100}%;background:${COL[s]}"></i>`:""}).join("")}</div><b>${g.length}</b></div>`).join("")+`<div class="lg">${keys.map(s=>`<span><span class="d" style="--c:${COL[s]};background:${COL[s]}"></span>${s}</span>`).join("")}</div>`}
+const grp=(a,fn)=>a.reduce((o,x)=>{(o[fn(x)]=o[fn(x)]||[]).push(x);return o},{});
+const mon=x=>{const[y,m]=x.date.split("-");return M[+m-1]+" "+y.slice(2)};
+function filt(){const q=f.q.trim().toLowerCase();return all.filter(x=>(!q||x.claimNo.toLowerCase().includes(q)||x.serial.toLowerCase().includes(q))&&(!f.st||x.status===f.st)&&(!f.d1||x.date>=f.d1)&&(!f.d2||x.date<=f.d2))}
+function render(){
+ V=filt();const n=cnt(V,"status"),T=V.length,g=s=>n[s]||0,dec=g("Approved")+g("Rejected"),open=g("New")+g("Inspection");
+ $("chips").innerHTML=[["","All statuses"],...ST.map(s=>[s,s])].map(([s,l])=>`<button class="chip ${f.st===s?"on":""}" style="--c:${COL[s]||"#2dd4bf"}" data-s="${s}">${l}</button>`).join("")+`<button class="btn" id="clr">Clear filters</button>`;
+ $("scope").textContent=`Showing ${T} of ${all.length} claims`+(f.q||f.st||f.d1||f.d2?" (filters applied)":"");
+ $("tot").textContent=T;
+ $("seg").innerHTML=ST.map(s=>`<i style="width:${pct(g(s),T)}%;background:${COL[s]}" title="${s}: ${g(s)}"></i>`).join("");
+ $("ms").innerHTML=[["Approved",g("Approved")],["Rejected",g("Rejected")],["Pending",open,"#8da0bd"],["New",g("New")],["Inspection",g("Inspection")]].map(([l,v,col])=>`<div style="--c:${col||COL[l]}"><b>${v}</b><span>${l}${l==="Pending"?" (New + Inspection)":""}</span></div>`).join("");
+ $("rates").innerHTML=[["Approval rate",g("Approved"),"#2dd4bf"],["Rejection rate",g("Rejected"),"#fb7185"]].map(([l,v,col])=>`<div class="rate"><span class="sm">${l}</span><b>${dec?pct(v,dec)+"%":"n/a"}</b><div class="t"><i style="width:${pct(v,dec)}%;background:${col}"></i></div><span class="sm">${v} of ${dec} decided claims</span></div>`).join("")+`<span class="sm">Rates use Approved and Rejected claims only. Pending claims have no decision yet.</span>`;
+ // donut
+ const R=50,L=2*Math.PI*R;let o=0;
+ $("dn").innerHTML=`<svg width="140" height="140" viewBox="0 0 140 140" role="img" aria-label="Status distribution"><circle cx="70" cy="70" r="${R}" fill="none" stroke="#09111f" stroke-width="20"/>${ST.map(s=>{const l=g(s)/(T||1)*L,e=`<circle class="arc" data-s="${s}" cx="70" cy="70" r="${R}" fill="none" stroke="${COL[s]}" stroke-width="${f.st===s?26:20}" stroke-dasharray="${l} ${L-l}" stroke-dashoffset="${-o}" transform="rotate(-90 70 70)" style="cursor:pointer"><title>${s}: ${g(s)}</title></circle>`;o+=l;return e}).join("")}<text x="70" y="76" text-anchor="middle" font-size="24" font-weight="700" fill="#e6edf7">${T}</text></svg><div class="lg" style="flex-direction:column">${ST.map(s=>`<button data-s="${s}"><span class="d" style="--c:${COL[s]};background:${COL[s]}"></span>${s}: <b>${g(s)}</b> (${pct(g(s),T)}%)</button>`).join("")}</div>`;
+ // line
+ const mm=grp(V,mon),ks=Object.keys(mm).sort((a,b)=>mm[a][0].date<mm[b][0].date?-1:1),mx=Math.max(...ks.map(k=>mm[k].length),1);
+ const px=i=>40+(ks.length>1?i*(520/(ks.length-1)):260),py=v=>170-v/mx*140;
+ $("line").innerHTML=ks.length?`<svg viewBox="0 0 600 210" width="100%" role="img" aria-label="Claims per month"><defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22d3ee" stop-opacity=".35"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></linearGradient></defs>${[0,.5,1].map(t=>`<line x1="40" x2="560" y1="${py(mx*t)}" y2="${py(mx*t)}" stroke="#223455"/><text x="32" y="${py(mx*t)+4}" text-anchor="end" font-size="11" fill="#8da0bd">${Math.round(mx*t)}</text>`).join("")}<path d="M${px(0)},170 ${ks.map((k,i)=>`L${px(i)},${py(mm[k].length)}`).join(" ")} L${px(ks.length-1)},170Z" fill="url(#ga)"/><polyline fill="none" stroke="#22d3ee" stroke-width="3" points="${ks.map((k,i)=>px(i)+","+py(mm[k].length)).join(" ")}"/>${ks.map((k,i)=>`<circle cx="${px(i)}" cy="${py(mm[k].length)}" r="5" fill="#a78bfa"><title>${k}: ${mm[k].length} claims</title></circle><text x="${px(i)}" y="195" text-anchor="middle" font-size="11" fill="#8da0bd">${k}</text>`).join("")}</svg>`:`<div class="na">No claims in view.</div>`;
+ // analytics
+ const dv=V.filter(x=>x.status==="Approved"||x.status==="Rejected");
+ stacked("ar",grp(dv,mon),["Approved","Rejected"]);
+ stacked("mod",grp(V,x=>x.model),ST);stacked("mod2",grp(V,x=>x.model),ST);
+ stacked("pm",grp(dv,x=>x.model),["Approved","Rejected"]);
+ stacked("city",grp(V,x=>x.city),ST);stacked("city2",grp(dv,x=>x.city),["Approved","Rejected"]);
+ // ops
+ const ol=V.filter(x=>x.status==="New"||x.status==="Inspection").sort((a,b)=>a.date<b.date?-1:1);
+ const avg=ol.length?Math.round(ol.reduce((s,x)=>s+days(x.date),0)/ol.length):0;
+ $("ops").innerHTML=[["Open claims",open,"#a78bfa"],["Decided claims",dec,"#2dd4bf"],["Decided share",pct(dec,T)+"%","#22d3ee"],["Avg open age",ol.length?avg+" days":"n/a","#fb7185"]].map(([l,v,col])=>`<div style="--c:${col}"><b>${v}</b><span>${l}</span></div>`).join("");
+ $("age").innerHTML=ol.length?ol.map(x=>`<div class="r" style="grid-template-columns:80px 1fr 70px"><span>${x.claimNo}</span><div class="tr"><i style="width:${Math.min(100,days(x.date)/60*100)}%;background:${COL[x.status]}" title="${x.status}"></i></div><b>${days(x.date)} d</b></div>`).join("")+`<p class="sm">Bar scale: 60 days.</p>`:`<div class="na">No open claims in view.</div>`;
+ // insights
+ const top=(a,fn)=>Object.entries(grp(a,fn)).sort((x,y)=>y[1].length-x[1].length)[0];
+ const pk=top(V,mon),tc=top(V,x=>x.city),tm=top(V,x=>x.model),rc=top(V.filter(x=>x.status==="Rejected"),x=>x.city);
+ $("f1").innerHTML=T?[`${open} of ${T} claims (${pct(open,T)}%) are pending; ${dec} are decided.`,dec?`Approval rate is ${pct(g("Approved"),dec)}% across ${dec} decided claims.`:"",pk?`Busiest month: ${pk[0]} with ${pk[1].length} claims.`:"",tc?`${tc[0]} has the most claims (${tc[1].length}).`:"",tm?`${tm[0]} is the most-claimed model (${tm[1].length}).`:""].filter(Boolean).map(t=>`<li>${t}</li>`).join(""):"<li>No claims in view.</li>";
+ $("f2").innerHTML=T?[ol[0]?`Oldest open claim: ${ol[0].claimNo} (${ol[0].status}) is ${days(ol[0].date)} days old. Review it first.`:"No open claims.",g("New")?`${g("New")} New claims await inspection. Start with the oldest.`:"",rc?`${rc[0]} has the most rejections (${rc[1].length}). Check its rejected claims for a common cause.`:"",`Failure reasons are not recorded. Adding them would enable failure analysis.`].filter(Boolean).map(t=>`<li>${t}</li>`).join(""):"<li>No claims in view.</li>";
+ $("rep").innerHTML=ST.map(s=>`<tr><td>${s}</td><td>${g(s)}</td><td>${pct(g(s),T)}%</td></tr>`).join("");
+ // bell
+ const nw=all.filter(x=>x.status==="New");$("bn").textContent=nw.length;
+ $("dd").innerHTML=`<b>${nw.length} new claims</b>`+nw.map(x=>`<div class="sm" style="margin:6px 0 0">${x.claimNo} · ${x.city} · ${fmt(x.date)}</div>`).join("");
+ table()}
+function table(){
+ const K=[["claimNo","Claim no."],["serial","Serial"],["model","Model"],["city","City"],["date","Date"],["status","Status"]];
+ $("th").innerHTML=K.map(([k,l])=>`<th data-k="${k}">${l}${sort.k===k?(sort.d>0?" ▲":" ▼"):""}</th>`).join("")+"<th style='cursor:default'>Update</th>";
+ const r=V.slice().sort((a,b)=>a[sort.k]>b[sort.k]?sort.d:a[sort.k]<b[sort.k]?-sort.d:0),pc=Math.max(1,Math.ceil(r.length/ps));
+ page=Math.min(page,pc-1);
+ $("tb").innerHTML=r.slice(page*ps,page*ps+ps).map(x=>`<tr><td><b>${x.claimNo}</b></td><td>${x.serial}</td><td>${x.model}</td><td>${x.city}</td><td>${fmt(x.date)}</td><td><span class="pill" style="--c:${COL[x.status]}">${x.status}</span></td><td>${x.status==="New"?`<button class="btn" data-id="${x.claimNo}" data-to="Inspection">Start inspection</button>`:x.status==="Inspection"?`<button class="btn pri" data-id="${x.claimNo}" data-to="Approved">Approve</button> <button class="btn" data-id="${x.claimNo}" data-to="Rejected">Reject</button>`:`<span class="sm">Final</span>`}</td></tr>`).join("");
+ $("emp").hidden=r.length>0;$("pi").textContent=`Page ${page+1} of ${pc}`;$("tc").textContent=`${r.length} claims`;$("pv").disabled=page==0;$("nx").disabled=page>=pc-1}
+function csv(a,name){const h=["claimNo","serial","model","city","date","status"];const t=[h.join(","),...a.map(x=>h.map(k=>x[k]).join(","))].join("\n");
+ const l=document.createElement("a");l.href=URL.createObjectURL(new Blob([t],{type:"text/csv"}));l.download=name;l.click()}
+const pick=e=>{const s=e.target.closest("[data-s]");if(!s)return;f.st=f.st===s.dataset.s?"":s.dataset.s;page=0;render()};
+$("chips").onclick=e=>{if(e.target.id==="clr"){f={q:"",st:"",d1:"",d2:""};["q","d1","d2","pre"].forEach(i=>$(i).value="");page=0;render()}else pick(e)};
+$("dn").onclick=pick;
+$("q").oninput=e=>{f.q=e.target.value;page=0;render()};
+$("pre").onchange=e=>{const v=e.target.value;if(v&&v!=="c"){const d=new Date();d.setDate(d.getDate()-v);f.d1=iso(d);f.d2="";$("d1").value=f.d1;$("d2").value=""}else if(!v){f.d1=f.d2="";$("d1").value=$("d2").value=""}page=0;render()};
+$("d1").onchange=e=>{f.d1=e.target.value;$("pre").value="c";page=0;render()};
+$("d2").onchange=e=>{f.d2=e.target.value;$("pre").value="c";page=0;render()};
+$("th").onclick=e=>{const k=e.target.dataset.k;if(!k)return;sort=sort.k===k?{k,d:-sort.d}:{k,d:1};table()};
+$("tb").onclick=e=>{const b=e.target.closest("button");if(!b)return;all.find(x=>x.claimNo===b.dataset.id).status=b.dataset.to;render()};
+$("pv").onclick=()=>{page--;table()};$("nx").onclick=()=>{page++;table()};
+$("ex1").onclick=$("ex2").onclick=()=>csv(V,"claims_filtered.csv");$("ex3").onclick=()=>csv(all,"claims_all.csv");
+$("bell").onclick=()=>$("dd").hidden=!$("dd").hidden;
+$("ps").onchange=e=>{ps=+e.target.value;page=0;table()};
+$("rs").onclick=()=>{all=seed();f={q:"",st:"",d1:"",d2:""};["q","d1","d2","pre"].forEach(i=>$(i).value="");page=0;render()};
+render();
+</script>
+</body>
+</html>
